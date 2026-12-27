@@ -10,7 +10,7 @@
   var selectedCountry = null;
   var status = document.getElementById('worldMapStatus');
   var detail = document.getElementById('worldMapDetail');
-  var continentNames = ['World', 'Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'];
+  var continentNames = ['World', 'Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica'];
 
   function setStatus(message, isError) {
     status.textContent = message;
@@ -118,7 +118,7 @@
           }
         }).addTo(mapInstance);
         setStatus('World map loaded. Select a continent or click a country.', false);
-        focusContinent('World');
+        focusContinent(selectedContinent);
         setTimeout(function () { mapInstance.invalidateSize(); }, 100);
       })
       .catch(function (error) {
